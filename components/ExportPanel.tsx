@@ -156,52 +156,52 @@ export default function ExportPanel({ matchedPlans, userProfile, comparedPlans }
 
   return (
     <div className="space-y-6">
-      <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
-        <h2 className="text-xl font-bold text-white mb-4">Export Your Insurance Report</h2>
+      <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+        <h2 className="text-xl font-semibold text-stone-800 mb-1">Export Your Insurance Report</h2>
+        <p className="text-stone-500 text-sm mb-5">Take your matches with you — download a PDF to share with your doctor or insurance agent.</p>
 
-        <div className="bg-amber-900/30 border border-amber-700 rounded-lg p-4 mb-6">
-          <p className="text-amber-300 text-sm">
-            <strong>⚠️ Disclaimer:</strong> This PDF report is for informational purposes only.
-            It does not constitute medical advice, financial advice, or insurance advice.
-            Share with your doctor or insurance agent for professional guidance.
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+          <p className="text-amber-700 text-sm">
+            <strong>⚠️ Heads up:</strong> This report is for information only — not medical or insurance advice.
+            Please verify all details directly with providers.
           </p>
         </div>
 
         {/* Summary */}
         <div className="grid grid-cols-3 gap-4 mb-6">
-          <div className="bg-slate-900 rounded-lg p-4 text-center">
-            <p className="text-3xl font-bold text-blue-400">{matchedPlans.length}</p>
-            <p className="text-slate-400 text-sm">Plans Matched</p>
+          <div className="bg-blue-50 rounded-xl p-4 text-center">
+            <p className="text-3xl font-bold text-blue-500">{matchedPlans.length}</p>
+            <p className="text-stone-500 text-sm">Plans Matched</p>
           </div>
-          <div className="bg-slate-900 rounded-lg p-4 text-center">
-            <p className="text-3xl font-bold text-green-400">{comparedPlans.length}</p>
-            <p className="text-slate-400 text-sm">Plans Compared</p>
+          <div className="bg-green-50 rounded-xl p-4 text-center">
+            <p className="text-3xl font-bold text-green-600">{comparedPlans.length}</p>
+            <p className="text-stone-500 text-sm">Plans Compared</p>
           </div>
-          <div className="bg-slate-900 rounded-lg p-4 text-center">
-            <p className="text-3xl font-bold text-purple-400">{userProfile?.symptoms?.length || 0}</p>
-            <p className="text-slate-400 text-sm">Symptoms Entered</p>
+          <div className="bg-purple-50 rounded-xl p-4 text-center">
+            <p className="text-3xl font-bold text-purple-500">{userProfile?.symptoms?.length || 0}</p>
+            <p className="text-stone-500 text-sm">Symptoms Entered</p>
           </div>
         </div>
 
         {userProfile && (
-          <div className="bg-slate-900 rounded-lg p-4 mb-6">
-            <h3 className="text-white font-medium mb-2">Your Profile Summary</h3>
+          <div className="bg-stone-50 rounded-xl p-4 mb-6">
+            <h3 className="text-stone-800 font-medium mb-2">Your Profile Summary</h3>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
-                <span className="text-slate-400">Symptoms: </span>
-                <span className="text-slate-200">{userProfile.symptoms?.join(', ') || 'None'}</span>
+                <span className="text-stone-400">Symptoms: </span>
+                <span className="text-stone-700">{userProfile.symptoms?.join(', ') || 'None'}</span>
               </div>
               <div>
-                <span className="text-slate-400">Location: </span>
-                <span className="text-slate-200">{userProfile.city}, {userProfile.country}</span>
+                <span className="text-stone-400">Location: </span>
+                <span className="text-stone-700">{userProfile.city}, {userProfile.country}</span>
               </div>
               <div>
-                <span className="text-slate-400">Budget: </span>
-                <span className="text-slate-200">{userProfile.budget} GEL/month</span>
+                <span className="text-stone-400">Budget: </span>
+                <span className="text-stone-700">{userProfile.budget} GEL/month</span>
               </div>
               <div>
-                <span className="text-slate-400">Categories: </span>
-                <span className="text-slate-200">{userProfile.categories?.join(', ') || 'None'}</span>
+                <span className="text-stone-400">Categories: </span>
+                <span className="text-stone-700">{userProfile.categories?.join(', ') || 'None'}</span>
               </div>
             </div>
           </div>
@@ -209,36 +209,36 @@ export default function ExportPanel({ matchedPlans, userProfile, comparedPlans }
 
         {matchedPlans.length === 0 ? (
           <div className="text-center py-8">
-            <p className="text-slate-400">Run the Symptom Matcher first to generate a report.</p>
+            <p className="text-stone-400">Run the Symptom Matcher first, then come back here to export.</p>
           </div>
         ) : (
           <button
             onClick={generatePDF}
             disabled={isGenerating}
-            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-700 disabled:text-slate-500 text-white font-bold py-4 rounded-xl transition-colors text-lg flex items-center justify-center gap-3"
+            className="w-full bg-blue-500 hover:bg-blue-600 disabled:bg-stone-200 disabled:text-stone-400 text-white font-semibold py-4 rounded-xl transition-colors text-base flex items-center justify-center gap-3 shadow-sm"
           >
             {isGenerating ? (
-              <>🔄 Generating PDF...</>
+              <>⏳ Generating PDF…</>
             ) : generated ? (
-              <>✅ PDF Downloaded! Generate Again</>
+              <>✅ Downloaded! Generate Again</>
             ) : (
-              <>📄 Generate &amp; Download PDF Report</>
+              <>📄 Download PDF Report</>
             )}
           </button>
         )}
       </div>
 
       {/* Instructions */}
-      <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
-        <h3 className="text-white font-medium mb-3">How to use this report</h3>
-        <ol className="space-y-2 text-slate-300 text-sm">
+      <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+        <h3 className="text-stone-800 font-medium mb-3">How to use this report</h3>
+        <ol className="space-y-2 text-stone-600 text-sm">
           <li>1. Run the Symptom Matcher with your symptoms and budget</li>
           <li>2. Add plans to comparison using the &quot;Compare&quot; button</li>
-          <li>3. Review the coverage heatmap in the Compare tab</li>
+          <li>3. Review the coverage breakdown in the Compare tab</li>
           <li>4. Download this PDF report</li>
           <li>5. Share with your doctor to discuss healthcare needs</li>
           <li>6. Share with an insurance agent to get exact quotes</li>
-          <li>7. <strong className="text-amber-300">Always verify plan details directly with insurers</strong></li>
+          <li>7. <strong className="text-amber-600">Always verify plan details directly with insurers</strong></li>
         </ol>
       </div>
     </div>

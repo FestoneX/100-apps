@@ -20,37 +20,37 @@ export default function Home() {
   ]
 
   return (
-    <main className="min-h-screen bg-slate-900">
+    <main className="min-h-screen bg-stone-50">
       {/* Header */}
-      <header className="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="bg-white border-b border-stone-100 sticky top-0 z-50 shadow-sm">
+        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-white">
-              <span className="text-blue-400">Insure</span>Match Health
+            <h1 className="text-2xl font-bold text-stone-800">
+              <span className="text-blue-500">Insure</span>Match Health
             </h1>
-            <p className="text-slate-400 text-sm">Georgia 🇬🇪 &amp; Turkey 🇹🇷 Insurance Decoder</p>
+            <p className="text-stone-400 text-sm">Georgia 🇬🇪 &amp; Turkey 🇹🇷 · Find the plan that fits you</p>
           </div>
           <div className="text-right">
-            <span className="text-xs bg-blue-900 text-blue-300 px-2 py-1 rounded-full">
-              Local-First • No Data Leaves Your Device
+            <span className="text-xs bg-blue-50 text-blue-600 border border-blue-100 px-3 py-1 rounded-full">
+              🔒 Stays on your device
             </span>
           </div>
         </div>
       </header>
 
       {/* Disclaimer Banner */}
-      <div className="bg-amber-900/50 border-b border-amber-700">
-        <div className="max-w-7xl mx-auto px-4 py-2 text-center">
-          <p className="text-amber-300 text-sm">
-            ⚠️ <strong>Information Tool Only</strong> — This is NOT medical or financial advice.
-            Always consult a licensed doctor and insurance agent before making healthcare decisions.
+      <div className="bg-amber-50 border-b border-amber-200">
+        <div className="max-w-4xl mx-auto px-4 py-2 text-center">
+          <p className="text-amber-700 text-sm">
+            ⚠️ <strong>For information only</strong> — Not medical or financial advice.
+            Please consult a licensed doctor and insurance agent before deciding.
           </p>
         </div>
       </div>
 
       {/* Tab Navigation */}
-      <div className="bg-slate-800 border-b border-slate-700">
-        <div className="max-w-7xl mx-auto px-4">
+      <div className="bg-white border-b border-stone-100">
+        <div className="max-w-4xl mx-auto px-4">
           <div className="flex space-x-1 py-2">
             {tabs.map((tab) => (
               <button
@@ -58,8 +58,8 @@ export default function Home() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-700'
+                    ? 'bg-blue-500 text-white shadow-sm'
+                    : 'text-stone-500 hover:text-stone-800 hover:bg-stone-100'
                 }`}
               >
                 {tab.label}
@@ -70,7 +70,7 @@ export default function Home() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-6">
+      <div className="max-w-4xl mx-auto px-4 py-6">
         {activeTab === 'matcher' && (
           <SymptomMatcher
             onMatchComplete={(plans, profile) => {
@@ -104,16 +104,15 @@ export default function Home() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-slate-800 border-t border-slate-700 mt-8">
-        <div className="max-w-7xl mx-auto px-4 py-6 text-center">
-          <p className="text-slate-500 text-xs">
+      <footer className="bg-white border-t border-stone-100 mt-8">
+        <div className="max-w-4xl mx-auto px-4 py-6 text-center">
+          <p className="text-stone-400 text-xs">
             InsureMatch Health is an information matching tool only. It does not constitute medical advice,
-            financial advice, or insurance advice. Insurance plans and coverage details are approximate and
-            may change. Always verify directly with insurance providers. Consult licensed healthcare
-            professionals and insurance agents for personalized guidance.
+            financial advice, or insurance advice. Coverage details are approximate and may change.
+            Always verify directly with insurance providers.
           </p>
-          <p className="text-slate-600 text-xs mt-2">
-            Day 72 of the 100 App Challenge • Built with privacy-first principles
+          <p className="text-stone-300 text-xs mt-2">
+            Day 72 of the 100 App Challenge · Built with privacy-first principles
           </p>
         </div>
       </footer>

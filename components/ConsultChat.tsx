@@ -127,24 +127,24 @@ export default function ConsultChat() {
   return (
     <div className="space-y-4">
       {/* Disclaimer */}
-      <div className="bg-red-900/30 border border-red-700 rounded-xl p-4">
-        <p className="text-red-300 text-sm font-medium">
-          ⚠️ NOT Medical Advice — This chat provides general insurance information only.
-          Consult a licensed doctor and insurance agent for personalized healthcare and insurance decisions.
+      <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+        <p className="text-amber-700 text-sm font-medium">
+          ⚠️ General information only — Not medical or insurance advice.
+          Always consult licensed professionals before making healthcare decisions.
         </p>
       </div>
 
       {/* Chat Window */}
-      <div className="bg-slate-800 rounded-xl border border-slate-700 h-96 overflow-y-auto p-4 space-y-3 flex flex-col" id="chat-window">
+      <div className="bg-white rounded-2xl border border-stone-200 h-96 overflow-y-auto p-4 space-y-3 flex flex-col shadow-sm" id="chat-window">
         {messages.map(msg => (
           <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-[80%] rounded-xl px-4 py-3 text-sm ${
+            <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${
               msg.role === 'user'
-                ? 'bg-blue-600 text-white'
-                : 'bg-slate-700 text-slate-200'
+                ? 'bg-blue-500 text-white'
+                : 'bg-stone-100 text-stone-700'
             }`}>
               <pre className="whitespace-pre-wrap font-sans">{msg.text}</pre>
-              <p className={`text-xs mt-1 ${msg.role === 'user' ? 'text-blue-200' : 'text-slate-500'}`}>
+              <p className={`text-xs mt-1 ${msg.role === 'user' ? 'text-blue-100' : 'text-stone-400'}`}>
                 {msg.timestamp.toLocaleTimeString()}
               </p>
             </div>
@@ -154,13 +154,13 @@ export default function ConsultChat() {
 
       {/* Quick Questions */}
       <div>
-        <p className="text-slate-400 text-xs mb-2">Quick questions:</p>
+        <p className="text-stone-500 text-xs mb-2">Quick questions:</p>
         <div className="flex flex-wrap gap-2">
           {QUICK_QUESTIONS.map(q => (
             <button
               key={q}
               onClick={() => sendMessage(q)}
-              className="text-xs bg-slate-700 hover:bg-slate-600 text-slate-300 hover:text-white px-3 py-2 rounded-lg transition-colors border border-slate-600 hover:border-blue-500"
+              className="text-xs bg-white hover:bg-blue-50 text-stone-600 hover:text-blue-600 px-3 py-2 rounded-xl transition-colors border border-stone-200 hover:border-blue-300"
             >
               {q}
             </button>
@@ -175,12 +175,12 @@ export default function ConsultChat() {
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && sendMessage(input)}
-          placeholder="Ask about insurance coverage, claims, plans..."
-          className="flex-1 bg-slate-800 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500"
+          placeholder="Ask about coverage, claims, waiting periods…"
+          className="flex-1 bg-white border border-stone-200 text-stone-800 placeholder-stone-400 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
         />
         <button
           onClick={() => sendMessage(input)}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium transition-colors"
+          className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-medium transition-colors shadow-sm"
         >
           Send
         </button>
