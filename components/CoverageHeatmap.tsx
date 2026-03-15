@@ -55,18 +55,18 @@ export default function CoverageHeatmap({ plans, userSymptomCategories }: Props)
     const headerHeight = 50
     canvas.height = headerHeight + categories.length * cellHeight + 10
 
-    ctx.fillStyle = '#1E293B'
+    ctx.fillStyle = '#FFFFFF'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
     // Draw column headers (plan names)
     plans.forEach((plan, col) => {
-      ctx.fillStyle = '#94A3B8'
+      ctx.fillStyle = '#57534e'
       ctx.font = 'bold 11px sans-serif'
       ctx.textAlign = 'center'
       const x = 120 + col * cellWidth + cellWidth / 2
       const name = plan.name.length > 12 ? plan.name.slice(0, 12) + '…' : plan.name
       ctx.fillText(name, x, 20)
-      ctx.fillStyle = '#475569'
+      ctx.fillStyle = '#78716c'
       ctx.font = '10px sans-serif'
       ctx.fillText(`${plan.monthly_cost_gel} GEL`, x, 38)
     })
@@ -78,10 +78,10 @@ export default function CoverageHeatmap({ plans, userSymptomCategories }: Props)
 
       // Row label background
       if (isUserSymptom) {
-        ctx.fillStyle = '#1D4ED8'
+        ctx.fillStyle = '#EFF6FF'
         ctx.fillRect(0, y, 115, cellHeight - 2)
       }
-      ctx.fillStyle = isUserSymptom ? '#93C5FD' : '#94A3B8'
+      ctx.fillStyle = isUserSymptom ? '#1d4ed8' : '#57534e'
       ctx.font = isUserSymptom ? 'bold 11px sans-serif' : '11px sans-serif'
       ctx.textAlign = 'left'
       const label = COVERAGE_LABELS[cat] || cat
@@ -94,7 +94,7 @@ export default function CoverageHeatmap({ plans, userSymptomCategories }: Props)
         ctx.fillStyle = interpolateColor(value)
         ctx.fillRect(x + 2, y + 2, cellWidth - 4, cellHeight - 6)
 
-        ctx.fillStyle = value < 0.5 ? '#FFFFFF' : '#0F172A'
+        ctx.fillStyle = '#FFFFFF'
         ctx.font = 'bold 12px sans-serif'
         ctx.textAlign = 'center'
         ctx.fillText(`${Math.round(value * 100)}%`, x + cellWidth / 2, y + cellHeight / 2 + 4)
